@@ -419,7 +419,12 @@
         `;
 
         tr.querySelector('[data-action="view-passes"]').addEventListener('click', () => {
-          showUserPasses(user);
+          document
+            .getElementById('usersModal')
+            .addEventListener('hidden.bs.modal', () => showUserPasses(user), {
+              once: true,
+            });
+          usersModal.hide();
         });
         tr.querySelector('[data-action="toggle-role"]').addEventListener('click', async () => {
           const nextRole = user.role === 'admin' ? 'user' : 'admin';
