@@ -438,35 +438,35 @@ body {
     margin-top: 30px;
   }
 
-  @media print {
-    body * {
-      visibility: hidden !important;
-    }
-
-    .pass-card:not(.is-printing) {
-      display: none !important;
-    }
-
-    .pass-card.is-printing,
-    .pass-card.is-printing * {
-      visibility: visible !important;
-    }
-
-    .pass-card.is-printing {
-      position: absolute;
-      inset: 0 auto auto 0;
-      width: 100%;
-      margin: 0;
-      box-shadow: none;
-      transform: none;
-    }
-
-    .pass-card.is-printing .pass-card-actions {
-      display: none;
-    }
-  }
-
   .loading {
     margin-top: 30px;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .pass-card:not(.is-printing) {
+    display: none !important;
+  }
+
+  .pass-card.is-printing,
+  .pass-card.is-printing * {
+    visibility: visible !important;
+  }
+
+  .pass-card.is-printing {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .pass-card.is-printing .pass-card-actions {
+    display: none;
   }
 }
