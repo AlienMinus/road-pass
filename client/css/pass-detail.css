@@ -23,10 +23,10 @@ body {
 
 .pass-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   padding: 16px 20px;
   border-bottom: 2px solid #f0f0f0;
   background: #fafafa;
@@ -35,6 +35,10 @@ body {
 .pass-header > div:first-of-type {
   flex: 1 1 0;
   min-inline-size: 0;
+}
+
+.pass-header .status-badge {
+  margin-left: auto;
 }
 
 .back-btn {
@@ -117,78 +121,6 @@ body {
   line-height: 1.4;
 }
 
-.qr-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 24px 16px;
-  border-top: 2px solid #f0f0f0;
-  margin-top: 16px;
-}
-
-.qr-section img,
-.qr-section canvas {
-  max-inline-size: 100%;
-  block-size: auto;
-}
-
-.qr-section small {
-  display: block;
-  margin-top: 8px;
-  color: #999;
-  font-size: 12px;
-}
-
-.button-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 16px 20px 24px;
-  justify-content: center;
-}
-
-.btn-custom {
-  min-block-size: 40px;
-  padding: 10px 18px;
-  font-weight: 600;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
-  font-size: 14px;
-  transition: all 0.3s;
-  flex: 1 1 auto;
-  text-align: center;
-}
-
-.btn-print {
-  background: #667eea;
-  color: white;
-}
-
-.btn-print:active {
-  background: #764ba2;
-}
-
-.btn-back {
-  background: #ddd;
-  color: #333;
-}
-
-.btn-back:active {
-  background: #ccc;
-}
-
-.btn-view {
-  background: #28a745;
-  color: white;
-}
-
-.btn-view:active {
-  background: #218838;
-}
-
 .loading {
   text-align: center;
   padding: 50px 20px;
@@ -228,19 +160,10 @@ body {
     font-size: 13px;
   }
 
-  .button-group {
-    padding: 12px 12px 20px;
-  }
-
-  .btn-custom {
-    padding: 8px 12px;
-    font-size: 13px;
-  }
 }
 
 @media (pointer: coarse) {
-  .back-btn,
-  .btn-custom {
+  .back-btn {
     min-block-size: 44px;
     min-inline-size: 44px;
   }
@@ -253,11 +176,6 @@ body {
 
   .pass-header {
     background: white;
-  }
-
-  .button-group,
-  .qr-section {
-    display: none;
   }
 
   .detail-container {

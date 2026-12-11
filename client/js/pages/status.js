@@ -122,11 +122,27 @@
 
       <div class="pass-card-footer">
         <div class="qr-container" id="qr-${escapeHtml(pass._id)}"></div>
-        <a href="pass-detail.html?id=${encodeURIComponent(
-          pass._id
-        )}" class="detail-link">📄 View Full Details →</a>
+        <div class="pass-card-actions">
+          <button type="button" class="card-action card-action-print" data-action="print">
+            🖨️ Print
+          </button>
+          <a href="transit-pass.html?id=${encodeURIComponent(
+            pass._id
+          )}" class="card-action card-action-view">📄 View Pass</a>
+          <button type="button" class="card-action card-action-back" data-action="back">
+            ← Back
+          </button>
+        </div>
       </div>
     `;
+
+    card.querySelector('[data-action="print"]').addEventListener('click', () => {
+      card.classList.add('is-printing');
+      window.print();
+    });
+    card.querySelector('[data-action="back"]').addEventListener('click', () => {
+      history.back();
+    });
 
     return card;
   }
@@ -253,6 +269,12 @@
   }
 
   window.addEventListener('DOMContentLoaded', async () => {
+    window.addEventListener('afterprint', () => {
+      document
+        .querySelectorAll('.pass-card.is-printing')
+        .forEach((card) => card.classList.remove('is-printing'));
+    });
+
     const currentUser = await requireAuth({ allowedRoles: ['user', 'admin'] });
     if (!currentUser) return;
 

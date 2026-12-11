@@ -130,6 +130,10 @@ body {
   color: #555;
 }
 
+.modal .table td {
+  white-space: nowrap;
+}
+
 .table tbody tr:hover {
   background: #f8f9fa;
 }
@@ -296,16 +300,16 @@ body {
   }
 
   /* Hide columns: Route, Quantity, Vehicle, Gross Weight, Created */
-  .table th:nth-child(5),
-  .table td:nth-child(5),
-  .table th:nth-child(6),
-  .table td:nth-child(6),
-  .table th:nth-child(7),
-  .table td:nth-child(7),
-  .table th:nth-child(8),
-  .table td:nth-child(8),
-  .table th:nth-child(10),
-  .table td:nth-child(10) {
+  #passTable th:nth-child(5),
+  #passTable td:nth-child(5),
+  #passTable th:nth-child(6),
+  #passTable td:nth-child(6),
+  #passTable th:nth-child(7),
+  #passTable td:nth-child(7),
+  #passTable th:nth-child(8),
+  #passTable td:nth-child(8),
+  #passTable th:nth-child(10),
+  #passTable td:nth-child(10) {
     display: none;
   }
 
@@ -374,8 +378,8 @@ body {
   }
 
   /* Show only Pass No, Licensee, Mineral, Status, Actions */
-  .table th:nth-child(n + 4):not(:nth-child(9)):not(:nth-child(11)),
-  .table td:nth-child(n + 4):not(:nth-child(9)):not(:nth-child(11)) {
+  #passTable th:nth-child(n + 4):not(:nth-child(9)):not(:nth-child(11)),
+  #passTable td:nth-child(n + 4):not(:nth-child(9)):not(:nth-child(11)) {
     display: none;
   }
 }

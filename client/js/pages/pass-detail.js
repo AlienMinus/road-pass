@@ -73,15 +73,6 @@
       document.getElementById('carrierType').textContent =
         pass.carrierType || '-';
 
-      const qrCode = document.getElementById('qrCode');
-      qrCode.innerHTML = '';
-      const detailUrl = `${window.location.origin}/pass-detail.html?id=${encodeURIComponent(
-        pass._id
-      )}`;
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(qrCode, { text: detailUrl, width: 150, height: 150 });
-      }
-
       errorMsg.style.display = 'none';
       passDetail.style.display = 'block';
     } catch (error) {
@@ -97,25 +88,10 @@
     }
   }
 
-  function viewPass() {
-    const passId = getQueryParam('id');
-    if (passId) {
-      window.location.href = `transit-pass.html?id=${encodeURIComponent(passId)}`;
-    } else {
-      alert('Pass ID not found');
-    }
-  }
-
   window.addEventListener('DOMContentLoaded', async () => {
     document
       .querySelectorAll('[data-action="back"]')
       .forEach((btn) => btn.addEventListener('click', () => history.back()));
-    document
-      .getElementById('printBtn')
-      ?.addEventListener('click', () => window.print());
-    document
-      .getElementById('viewPassBtn')
-      ?.addEventListener('click', viewPass);
 
     const apiUrl = await getApiUrl();
     await loadPassDetails(apiUrl);
