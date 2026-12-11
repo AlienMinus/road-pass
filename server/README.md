@@ -2,6 +2,28 @@
 
 Express.js server with MongoDB integration for the Odisha Form-Y Transit Pass system.
 
+## Architecture
+
+```text
+server/
+├── src/
+│   ├── config/
+│   │   ├── db.js                  # MongoDB connection
+│   │   └── env.js                 # Environment variable loading
+│   ├── controllers/
+│   │   └── transitPassController.js
+│   ├── middleware/
+│   │   └── errorHandler.js
+│   ├── models/
+│   │   └── TransitPass.js
+│   ├── routes/
+│   │   ├── index.js               # /api aggregator (/health, /config, /transit-pass)
+│   │   └── transitPassRoutes.js
+│   └── app.js                     # Express setup + static client serving
+├── package.json
+└── server.js                      # Application entry point
+```
+
 ## Setup
 
 1. **Install dependencies:**
@@ -11,76 +33,31 @@ Express.js server with MongoDB integration for the Odisha Form-Y Transit Pass sy
    ```
 
 2. **Environment Variables:**
-   Create a `.env` file with MongoDB connection string:
-   ```
+   Configure `server/.env`:
+   ```env
    MONGODB_URI="mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/"
    PORT=3000
+   API_URL="http://localhost:3000/api/transit-pass"
    ```
 
 3. **Start the server:**
    ```bash
    npm start
    ```
-   
-   Or with nodemon (auto-reload):
+   Or with nodemon:
    ```bash
    npm run dev
    ```
 
 ## API Endpoints
 
-### Create Transit Pass
-- **POST** `/api/transit-pass/create`
-- Request body: Form data (book, fromDT, toDT, dest, route, permit, etc.)
-- Response: Created pass object with ID
-
-### Get All Transit Passes
-- **GET** `/api/transit-pass/all`
-- Response: Array of all transit passes
-
-### Get Transit Pass by ID
-- **GET** `/api/transit-pass/:id`
-- Response: Single transit pass object
-
-### Update Transit Pass
-- **PUT** `/api/transit-pass/:id`
-- Request body: Updated fields
-- Response: Updated transit pass object
-
-### Delete Transit Pass
-- **DELETE** `/api/transit-pass/:id`
-- Response: Deleted pass object
-
-### Health Check
-- **GET** `/api/health`
-- Response: Server status
-
-## Database Schema
-
-```javascript
-{
-  passNo: String,
-  book: String,
-  fromDateTime: Date,
-  toDateTime: Date,
-  circle: String,
-  quarry: String,
-  licensee: String,
-  destination: String,
-  route: String,
-  mineral: String,
-  permitNo: String,
-  permitDate: Date,
-  quantity: String,
-  vehicle: String,
-  length: String,
-  breadth: String,
-  height: String,
-  cubicContent: String,
-  grossWeight: String,
-  tareWeight: String,
-  mineralWeight: String,
-  createdAt: Date,
-  updatedAt: Date
-}
-```
+- **POST** `/api/auth/login` — Authenticate and receive JWT + user role (`user` or `admin`)
+- **GET** `/api/auth/me` — Get current authenticated user profile
+- **GET / POST / PATCH / DELETE** `/api/users` — List, create, update, or delete users (`admin` only)
+- **POST** `/api/transit-pass/create` — Create a new transit pass (`user`, `admin`)
+- **GET** `/api/transit-pass/all` — List all passes ordered newest to oldest (`user`, `admin`; optional `?page=1&limit=10`)
+- **GET** `/api/transit-pass/:id` — Get a single transit pass by ID (public read-only for QR verification)
+- **PUT** `/api/transit-pass/:id` — Update a transit pass by ID (`admin` only)
+- **DELETE** `/api/transit-pass/:id` — Delete a transit pass by ID (`admin` only)
+- **GET** `/api/health` — Health check
+- **GET** `/api/config` — Runtime frontend configuration

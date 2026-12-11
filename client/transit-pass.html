@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <title>Transit Pass - Blank</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut icon" href="logo.png" type="image/png" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="shortcut icon" href="assets/images/logo.png" type="image/png" />
+    <link rel="stylesheet" href="css/style.css" />
     <style>
       /*Page A4 Landscape*/
       @page {
@@ -67,30 +67,29 @@
         font-weight: bold;
       }
 
-      /* Add logo as background watermark to both columns */
+      /* Add logo as background watermark to both columns (rendered via img so it always prints) */
       .col {
         position: relative;
       }
 
-      .col::before {
-        content: "";
+      .watermark-logo {
         position: absolute;
-        inset: 0;
-
-        background-image: url("logo.png");
-        background-repeat: no-repeat;
-
-        /* Position both logos */
-        background-position:
-          center left 50%,
-          center right 50%;
-        background-size: 65%;
-
-        opacity: 0.20;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 65%;
+        height: auto;
+        opacity: 0.2;
         z-index: 1;
+        pointer-events: none;
       }
+
       /* Hide the print button when actually printing */
       @media print {
+        body {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
         #printBtn {
           display: none;
         }
@@ -103,8 +102,9 @@
       <div class="pass-page" id="passPage">
         <div class="twocol">
           <div class="col">
+            <img src="assets/images/logo.png" class="watermark-logo" alt="" aria-hidden="true" />
             <div class="header">
-              <img src="logo.png" class="logo" />
+              <img src="assets/images/logo.png" class="logo" alt="Government of Odisha Emblem" />
               <div><b>GOVERNMENT OF ODISHA</b></div>
               <div><b>DEPARTMENT OF STEEL &amp; MINES</b></div>
               <div><b>FORM-Y</b></div>
@@ -255,8 +255,9 @@
           </div>
 
           <div class="col divider">
+            <img src="assets/images/logo.png" class="watermark-logo" alt="" aria-hidden="true" />
             <div class="header">
-              <img src="logo.png" class="logo" />
+              <img src="assets/images/logo.png" class="logo" alt="Government of Odisha Emblem" />
               <div><b>GOVERNMENT OF ODISHA</b></div>
               <div><b>DEPARTMENT OF STEEL &amp; MINES</b></div>
               <div><b>FORM-Y</b></div>
@@ -403,158 +404,10 @@
 
       <br />
       <button id="printBtn">Print / Download PDF</button>
-      <script>
-        const API_URL = "https://road-pass.onrender.com/api/transit-pass";
-
-        function fmtDate(dt) {
-          if (!dt) return "";
-          const d = new Date(dt);
-          return d.toLocaleDateString("en-US", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-            timeZone: "UTC",
-          });
-        }
-
-        // Format date-time in "DD MMM YYYY hh:mm:ss AM/PM" format Indian Timezone
-        function fmt(dt) {
-          if (!dt) return "";
-          const d = new Date(dt);
-          return (
-            d.toLocaleDateString("en-US", {
-              day: "2-digit",
-              month: "short",
-              year: "numeric",
-              timeZone: "UTC",
-            }) +
-            " " +
-            d.toLocaleTimeString("en-US", {
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-              hour12: true,
-              timeZone: "UTC",
-            })
-          );
-        }
-
-        function getPassIdFromUrl() {
-          const params = new URLSearchParams(window.location.search);
-          return params.get("id");
-        }
-
-        async function loadAndDisplayPass() {
-          const passId = getPassIdFromUrl();
-
-          if (!passId) {
-            console.error("No pass ID in URL");
-            return;
-          }
-
-          try {
-            const response = await fetch(`${API_URL}/${passId}`);
-            const result = await response.json();
-
-            if (result.success && result.data) {
-              const pass = result.data;
-              const fromDT = pass.fromDateTime;
-              const toDT = pass.toDateTime;
-
-              const data = {
-                pass: pass.passNo,
-                book: pass.book || "",
-                dt: fmt(fromDT) + " - " + fmt(toDT),
-                circle: pass.circle || "BHADRAK",
-                quarry: pass.quarry || "MANKIDIA - KA",
-                license: pass.licensee || "SUSANTA KUMAR SAHOO",
-                dest: pass.destination || "",
-                route: pass.route || "",
-                mineral: pass.mineral || "SAND",
-                permit: pass.permitNo || "",
-                pdate: pass.permitDate ? fmtDate(pass.permitDate) : "",
-                qty: pass.quantity || "",
-                veh: pass.vehicle || "",
-                len: pass.length || "",
-                br: pass.breadth || "",
-                ht: pass.height || "",
-                cc: pass.cubicContent || "",
-                gw: pass.grossWeight || "",
-                tw: pass.tareWeight || "",
-                mw: pass.mineralWeight || "",
-              };
-
-              const map = {
-                p1: "pass",
-                p2: "pass",
-                b1: "book",
-                b2: "book",
-                dt1: "dt",
-                dt2: "dt",
-                c1: "circle",
-                c2: "circle",
-                q1: "quarry",
-                q2: "quarry",
-                l1: "license",
-                l2: "license",
-                d1: "dest",
-                d2: "dest",
-                r1: "route",
-                r2: "route",
-                m1: "mineral",
-                m2: "mineral",
-                pm1: "permit",
-                pm2: "permit",
-                pd1: "pdate",
-                pd2: "pdate",
-                qnt1: "qty",
-                qnt2: "qty",
-                v1: "veh",
-                v2: "veh",
-                ln1: "len",
-                ln2: "len",
-                br1: "br",
-                br2: "br",
-                ht1: "ht",
-                ht2: "ht",
-                cc1: "cc",
-                cc2: "cc",
-                gw1: "gw",
-                gw2: "gw",
-                tw1: "tw",
-                tw2: "tw",
-                mw1: "mw",
-                mw2: "mw",
-              };
-
-              for (let id in map) {
-                const el = document.getElementById(id);
-                if (el) el.textContent = data[map[id]];
-              }
-
-              const qr1 = document.getElementById("qr1");
-              const qr2 = document.getElementById("qr2");
-              if (qr1 && qr2) {
-                qr1.innerHTML = "";
-                qr2.innerHTML = "";
-                const detailUrl = `${window.location.origin}/pass-detail.html?id=${passId}`;
-                new QRCode(qr1, { text: detailUrl, width: 80, height: 80 });
-                new QRCode(qr2, { text: detailUrl, width: 80, height: 80 });
-              }
-            }
-          } catch (error) {
-            console.error("Error loading pass:", error);
-          }
-        }
-
-        // Print button handler
-        document.getElementById("printBtn").onclick = function () {
-          window.print();
-        };
-
-        // Load pass data when page loads
-        window.addEventListener("load", loadAndDisplayPass);
-      </script>
+      <script src="js/config.js" defer></script>
+      <script src="js/auth.js" defer></script>
+      <script src="js/utils.js" defer></script>
+      <script src="js/pages/transit-pass.js" defer></script>
     </div>
   </body>
 </html>
