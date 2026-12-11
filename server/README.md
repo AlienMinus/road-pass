@@ -61,3 +61,10 @@ server/
 - **DELETE** `/api/transit-pass/:id` — Delete a transit pass by ID (`admin` only)
 - **GET** `/api/health` — Health check
 - **GET** `/api/config` — Runtime frontend configuration
+
+## Pass retention
+
+Transit passes are automatically deleted by MongoDB three days after their
+`createdAt` timestamp. The server ensures the TTL index exists when it connects
+to the database; MongoDB's TTL monitor performs the deletion shortly after the
+three-day expiration time.

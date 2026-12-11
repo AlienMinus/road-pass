@@ -1,12 +1,16 @@
 const { PORT } = require('./src/config/env');
 const { connectDB } = require('./src/config/db');
 const { seedDefaultUsers } = require('./src/scripts/seedUsers');
+const TransitPass = require('./src/models/TransitPass');
 const app = require('./src/app');
 
 connectDB()
-  .then(() => seedDefaultUsers())
-  .catch(() => {
-    // Keep process alive if initial connection fails; mongoose logs the error
+  .then(async () => {
+    await TransitPass.createIndexes();
+    await seedDefaultUsers();
+  })
+  .catch((error) => {
+    console.error('Server initialization error:', error);
   });
 
 app.listen(PORT, () => {

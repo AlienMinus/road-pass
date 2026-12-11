@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const PASS_RETENTION_SECONDS = 3 * 24 * 60 * 60;
 
 // Transit Pass Schema
 const transitPassSchema = new mongoose.Schema({
@@ -46,6 +47,14 @@ const transitPassSchema = new mongoose.Schema({
     default: Date.now,
   },
 });
+
+transitPassSchema.index(
+  { createdAt: 1 },
+  {
+    expireAfterSeconds: PASS_RETENTION_SECONDS,
+    name: 'transit_pass_created_at_ttl',
+  }
+);
 
 // Static method to generate next pass number
 transitPassSchema.statics.generatePassNo = async function () {
